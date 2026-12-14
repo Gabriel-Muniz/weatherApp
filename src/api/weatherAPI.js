@@ -1,10 +1,10 @@
-async function getWeatherData(query = "Nubank") {
-  query = (query === "") ? "Palestra Italia" : query;
+async function getWeatherData(query, isMetric) {
+  query = query === "" ? "Palestra Italia" : query;
   const url =
     "https://weather.visualcrossing.com/" +
     "VisualCrossingWebServices/rest/services/timeline/" +
     query +
-    '?unitGroup=metric';
+    `?unitGroup=${isMetric ? "metric" : "us"}`;
 
   console.log(url);
 
