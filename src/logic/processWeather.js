@@ -20,4 +20,10 @@ function getSecondaryInfo(weatherObj) {
   };
 }
 
-export { getMainInfo, getSecondaryInfo };
+function getComplementaryInfo(weatherObj){
+    return{
+        conditions: weatherObj.currentConditions.conditions,
+    }
+}
+
+export { getMainInfo, getSecondaryInfo, getComplementaryInfo};

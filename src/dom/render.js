@@ -34,4 +34,14 @@ function renderSecondaryInfo(weatherData) {
   return secondaryInfo;
 }
 
-export { renderMainInfo, renderSecondaryInfo };
+function renderComplementaryInfo(weatherData) {   
+  const complementaryInfo = document.createElement("div");
+  complementaryInfo.className = "complementary-info";
+  complementaryInfo.innerHTML = `
+    <p>${weatherData.conditions}</p>
+  `
+
+  return complementaryInfo
+}
+
+export { renderMainInfo, renderSecondaryInfo, renderComplementaryInfo};
