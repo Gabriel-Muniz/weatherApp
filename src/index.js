@@ -1,4 +1,5 @@
 import "./styles/reset.css";
+import "./styles/style.css";
 import { getWeatherData } from "./api/weatherAPI.js";
 
 const inPlace = document.querySelector("#inPlace");
