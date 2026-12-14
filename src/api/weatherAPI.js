@@ -3,7 +3,8 @@ async function getWeatherData(query = "Nubank") {
   const url =
     "https://weather.visualcrossing.com/" +
     "VisualCrossingWebServices/rest/services/timeline/" +
-    query;
+    query +
+    '?unitGroup=metric';
 
   console.log(url);
 
