@@ -12,6 +12,15 @@ header {
   height: 75px;
 }
 
+.btn {
+  width: 80px;
+}
+
+.border {
+  border: 2px solid black;
+  border-radius: 6px;
+}
+
 input {
   height: 40px;
 }
@@ -34,4 +43,39 @@ footer {
   justify-content: center;
   align-items: center;
   height: 50px;
+}
+
+.main-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.main-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.alert-icon {
+  top: 60%;
+  left: 90%;
+}
+
+.display-none {
+  display: none;
+}
+
+.align-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.position-relative {
+  position: relative;
+}
+
+.position-absolute {
+  position: absolute;
 }

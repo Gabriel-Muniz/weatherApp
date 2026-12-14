@@ -1,0 +1,15 @@
+function getMainInfo(weatherObj) {
+  console.log(weatherObj);
+
+  return {
+    address: weatherObj.resolvedAddress,
+    cloudCover: weatherObj.currentConditions.cloudcover,
+    feelsLike: weatherObj.currentConditions.feelslike,
+    humidity: weatherObj.currentConditions.humidity,
+    conditions: weatherObj.currentConditions.conditions,
+    temp: weatherObj.currentConditions.temp,
+    alerts: weatherObj.alerts,
+  };
+}
+
+export { getMainInfo };
