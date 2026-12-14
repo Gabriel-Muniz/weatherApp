@@ -1,5 +1,4 @@
-async function getWeatherData(query, isMetric) {
-  query = query === "" ? "Palestra Italia" : query;
+async function getWeatherData(query = "Palestra Italia", isMetric) {
   const url =
     "https://weather.visualcrossing.com/" +
     "VisualCrossingWebServices/rest/services/timeline/" +

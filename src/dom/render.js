@@ -71,9 +71,12 @@ function renderNextDays(weatherData) {
   weatherData.forEach((day) => {
     const nextDayCard = document.createElement("div");
     nextDayCard.className = "next-day-card border";
+    const formatDay = new Date(day.date).toLocaleDateString("en-US", {
+      weekday: "short",
+    });
 
     nextDayCard.innerHTML = `
-        <p>${day.date}</p>
+        <p>${formatDay}</p>
         <img src="https://placehold.co/100x100" alt="" />
         <p><span>${formatTemp(day.tempMin)}°</span>/<span>${formatTemp(day.tempMax)}°</span></p>
     `;

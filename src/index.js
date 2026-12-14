@@ -24,7 +24,7 @@ const unitSelector = document.querySelector(".unit-selector");
 
 let isMetric = true;
 
-let lastQueriedLocal = null;
+let lastQueriedLocal;
 
 unitSelector.addEventListener("click", (e) => {
   isMetric = !isMetric;
@@ -33,15 +33,13 @@ unitSelector.addEventListener("click", (e) => {
   unitSelected.className = "unit-selected ";
   unitSelected.className += isMetric ? "position-left" : "position-right";
 
-  if (!lastQueriedLocal) return;
-
   getWeatherData(lastQueriedLocal, isMetric)
     .then((response) => successfulResponseHandler(response))
     .catch((err) => console.log(err));
 });
 
 const searchHandler = (e) => {
-  const userQuery = inPlace.value;
+  const userQuery = (inPlace.value === '') ? undefined : inPlace.value;
   lastQueriedLocal = userQuery;
 
   getWeatherData(userQuery, isMetric)
