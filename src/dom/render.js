@@ -62,9 +62,30 @@ function renderDayTimeline(weatherData) {
   return dayTimeline;
 }
 
+function renderNextDays(weatherData) {
+  const nextDaysContainer = document.createElement("div");
+  nextDaysContainer.className = "next-days";
+
+  weatherData.forEach((day) => {
+    const nextDayCard = document.createElement("div");
+    nextDayCard.className = "next-day-card border";
+
+    nextDayCard.innerHTML = `
+        <p>${day.date}</p>
+        <img src="https://placehold.co/100x100" alt="" />
+        <p><span>${day.tempMin}°</span>/<span>${day.tempMax}°</span></p>
+    `;
+
+    nextDaysContainer.appendChild(nextDayCard);
+  });
+
+  return nextDaysContainer;
+}
+
 export {
   renderMainInfo,
   renderSecondaryInfo,
   renderComplementaryInfo,
   renderDayTimeline,
+  renderNextDays,
 };

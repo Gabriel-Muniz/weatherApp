@@ -121,3 +121,17 @@ ul {
   width: 3px;
   background-color: black;
 }
+
+.next-days {
+  display: flex;
+  justify-content: space-evenly;
+  width: 50%;
+}
+
+.next-day-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: min-content;
+  padding: 4px 0;
+}

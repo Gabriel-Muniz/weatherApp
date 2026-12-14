@@ -34,10 +34,30 @@ function getHourTimeline(weatherObj) {
     const auxHour = auxDay.hours[i];
     const temp = auxHour.temp;
     const hour = i;
-    dayHours.push({temp, hour});
+    dayHours.push({ temp, hour });
   }
 
   return dayHours;
 }
 
-export { getMainInfo, getSecondaryInfo, getComplementaryInfo, getHourTimeline};
+function getNextDaysInfo(weatherObj) {
+  const auxNextDays = [];
+
+  for (let i = 1; i <= 7; i++) {
+    auxNextDays.push({
+      date: weatherObj.days[i].datetime,
+      tempMin: weatherObj.days[i].tempmin,
+      tempMax: weatherObj.days[i].tempmax,
+    });
+  }
+
+  return auxNextDays;
+}
+
+export {
+  getMainInfo,
+  getSecondaryInfo,
+  getComplementaryInfo,
+  getHourTimeline,
+  getNextDaysInfo,
+};
