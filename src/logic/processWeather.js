@@ -33,7 +33,7 @@ function getHourTimeline(weatherObj) {
   for (let i = 2; i <= 22; i += 2) {
     const auxHour = auxDay.hours[i];
     const temp = auxHour.temp;
-    const hour = i;
+    const hour = auxHour.datetime.slice(0,5);
     dayHours.push({ temp, hour });
   }
 
