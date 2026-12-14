@@ -1,6 +1,5 @@
 import path from "node:path";
 import HtmlWebpackPlugin from "html-webpack-plugin";
-import test from "node:test";
 
 export default {
   entry: "./src/index.js",
@@ -25,7 +24,7 @@ export default {
         use: ["html-loader"],
       },
       {
-        test: /\.(png|jpg|jpeg|gif)$/i,
+        test: /\.(png|jpg|jpeg|gif|svg)$/i,
         type: "asset/resource",
       },
     ],
