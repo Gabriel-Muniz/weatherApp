@@ -85,3 +85,39 @@ ul {
   padding: 0;
   list-style: none;
 }
+
+.day-timeline {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  height: 70px;
+  width: 80%;
+}
+
+.day-timeline::before {
+  position: absolute;
+  content: "";
+  top: calc(50% - 3px);
+
+  width: 100%;
+  height: 3px;
+  background-color: black;
+}
+
+.timeline-section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.timeline-section::before {
+  position: absolute;
+  content: "";
+  top: 33%;
+  left: calc(50% - 3px);
+  height: 33%;
+  width: 3px;
+  background-color: black;
+}

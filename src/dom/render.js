@@ -34,14 +34,37 @@ function renderSecondaryInfo(weatherData) {
   return secondaryInfo;
 }
 
-function renderComplementaryInfo(weatherData) {   
+function renderComplementaryInfo(weatherData) {
   const complementaryInfo = document.createElement("div");
   complementaryInfo.className = "complementary-info";
   complementaryInfo.innerHTML = `
     <p>${weatherData.conditions}</p>
-  `
+  `;
 
-  return complementaryInfo
+  return complementaryInfo;
 }
 
-export { renderMainInfo, renderSecondaryInfo, renderComplementaryInfo};
+function renderDayTimeline(weatherData) {
+  const dayTimeline = document.createElement("div");
+  dayTimeline.className = "day-timeline";
+
+  weatherData.forEach((hourTemp) => {
+    const timelineSection = document.createElement("div");
+    timelineSection.className = "timeline-section";
+
+    timelineSection.innerHTML = `
+        <span class="timeline-temp">${hourTemp.temp}º</span>
+        <span class="timeline-hour">${hourTemp.hour}</span>`;
+
+    dayTimeline.appendChild(timelineSection);
+  });
+
+  return dayTimeline;
+}
+
+export {
+  renderMainInfo,
+  renderSecondaryInfo,
+  renderComplementaryInfo,
+  renderDayTimeline,
+};

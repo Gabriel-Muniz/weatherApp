@@ -1,8 +1,8 @@
 import "./styles/reset.css";
 import "./styles/style.css";
 import { getWeatherData } from "./api/weatherAPI.js";
-import { renderMainInfo, renderSecondaryInfo, renderComplementaryInfo } from "./dom/render.js";
-import { getComplementaryInfo, getMainInfo, getSecondaryInfo } from "./logic/processWeather.js";
+import { renderMainInfo, renderSecondaryInfo, renderComplementaryInfo, renderDayTimeline } from "./dom/render.js";
+import { getComplementaryInfo, getMainInfo, getSecondaryInfo, getHourTimeline } from "./logic/processWeather.js";
 
 const inPlace = document.querySelector("#inPlace");
 const btnSearch = document.querySelector(".btn-search");
@@ -23,6 +23,9 @@ const searchHandler = (e) => {
 
       let complementaryData = getComplementaryInfo(rawData);
       appendToMainSection(renderComplementaryInfo(complementaryData));
+
+      let hourTimeline = getHourTimeline(rawData);
+      appendToMainSection(renderDayTimeline(hourTimeline));
     })
     .catch((err) => console.log(err));
 

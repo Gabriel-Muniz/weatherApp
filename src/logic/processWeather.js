@@ -20,10 +20,24 @@ function getSecondaryInfo(weatherObj) {
   };
 }
 
-function getComplementaryInfo(weatherObj){
-    return{
-        conditions: weatherObj.currentConditions.conditions,
-    }
+function getComplementaryInfo(weatherObj) {
+  return {
+    conditions: weatherObj.currentConditions.conditions,
+  };
 }
 
-export { getMainInfo, getSecondaryInfo, getComplementaryInfo};
+function getHourTimeline(weatherObj) {
+  const auxDay = weatherObj.days[0];
+  const dayHours = [];
+
+  for (let i = 2; i <= 22; i += 2) {
+    const auxHour = auxDay.hours[i];
+    const temp = auxHour.temp;
+    const hour = i;
+    dayHours.push({temp, hour});
+  }
+
+  return dayHours;
+}
+
+export { getMainInfo, getSecondaryInfo, getComplementaryInfo, getHourTimeline};
