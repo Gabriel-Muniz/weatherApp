@@ -1,6 +1,7 @@
 import "./styles/reset.css";
 import "./styles/style.css";
 import { getWeatherData } from "./api/weatherAPI.js";
+
 import {
   renderMainInfo,
   renderSecondaryInfo,
@@ -8,6 +9,7 @@ import {
   renderDayTimeline,
   renderNextDays,
 } from "./dom/render.js";
+
 import {
   getComplementaryInfo,
   getMainInfo,
@@ -26,6 +28,8 @@ const searchHandler = (e) => {
   getWeatherData(userQuery)
     .then((response) => {
       rawData = response;
+
+      cleanMainSection();
 
       let secondaryData = getSecondaryInfo(rawData);
       appendToMainSection(renderSecondaryInfo(secondaryData));
@@ -51,10 +55,12 @@ const searchHandler = (e) => {
 
 btnSearch.addEventListener("click", searchHandler);
 
-console.log("It's working");
+const mainSection = document.querySelector("main");
 
 const appendToMainSection = (component) => {
-  const mainSection = document.querySelector("main");
-
   mainSection.appendChild(component);
+};
+
+const cleanMainSection = () => {
+  mainSection.innerHTML = "";
 };
