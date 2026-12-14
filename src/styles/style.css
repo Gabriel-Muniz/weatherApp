@@ -14,11 +14,17 @@ header {
 
 .btn {
   width: 80px;
+  cursor: pointer;
 }
 
 .border {
   border: 2px solid black;
   border-radius: 6px;
+}
+
+form {
+  display: flex;
+  gap: 1em;
 }
 
 input {
@@ -28,6 +34,46 @@ input {
 .input-search {
   padding-left: 1em;
   width: 300px;
+}
+
+.unit-selector {
+  display: flex;
+  justify-content: space-evenly;
+  overflow: hidden;
+}
+
+.unit-selector::after {
+  position: absolute;
+  content: "";
+  height: 100%;
+  width: 1px;
+  background-color: black;
+}
+
+.unit-selected {
+  z-index: -1;
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  content: "";
+  background-color: lightblue;
+  transition:
+    top 0.5s,
+    left 0.5s;
+}
+
+.position-left {
+  left: 0;
+  right: 50%;
+}
+
+.position-right {
+  right: 0;
+  left: 50%;
+}
+
+.checkbox {
+  border-radius: 3em;
 }
 
 main {

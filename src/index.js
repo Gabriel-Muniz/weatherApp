@@ -20,32 +20,30 @@ import {
 
 const inPlace = document.querySelector("#inPlace");
 const btnSearch = document.querySelector(".btn-search");
+const unitSelector = document.querySelector(".unit-selector");
+
+let isMetric = true;
+
+let lastQueriedLocal = null;
+
+unitSelector.addEventListener("click", (e) => {
+  isMetric = !isMetric;
+
+  getWeatherData(lastQueriedLocal, isMetric)
+    .then((response) => successfulResponseHandler(response))
+    .catch((err) => console.log(err));
+
+  const unitSelected = unitSelector.querySelector(".unit-selected");
+  unitSelected.className = "unit-selected ";
+  unitSelected.className += isMetric ? "position-left" : "position-right";
+});
 
 const searchHandler = (e) => {
   const userQuery = inPlace.value;
-  let rawData = null;
+  lastQueriedLocal = userQuery;
 
-  getWeatherData(userQuery)
-    .then((response) => {
-      rawData = response;
-
-      cleanMainSection();
-
-      let secondaryData = getSecondaryInfo(rawData);
-      appendToMainSection(renderSecondaryInfo(secondaryData));
-
-      let mainData = getMainInfo(rawData);
-      appendToMainSection(renderMainInfo(mainData));
-
-      let complementaryData = getComplementaryInfo(rawData);
-      appendToMainSection(renderComplementaryInfo(complementaryData));
-
-      let hourTimeline = getHourTimeline(rawData);
-      appendToMainSection(renderDayTimeline(hourTimeline));
-
-      let nextWeek = getNextDaysInfo(rawData);
-      appendToMainSection(renderNextDays(nextWeek));
-    })
+  getWeatherData(userQuery, isMetric)
+    .then((response) => successfulResponseHandler(response))
     .catch((err) => console.log(err));
 
   inPlace.value = "";
@@ -56,6 +54,27 @@ const searchHandler = (e) => {
 btnSearch.addEventListener("click", searchHandler);
 
 const mainSection = document.querySelector("main");
+
+const successfulResponseHandler = (response) => {
+  let rawData = response;
+
+  cleanMainSection();
+
+  let secondaryData = getSecondaryInfo(rawData);
+  appendToMainSection(renderSecondaryInfo(secondaryData, isMetric));
+
+  let mainData = getMainInfo(rawData);
+  appendToMainSection(renderMainInfo(mainData, isMetric));
+
+  let complementaryData = getComplementaryInfo(rawData);
+  appendToMainSection(renderComplementaryInfo(complementaryData));
+
+  let hourTimeline = getHourTimeline(rawData);
+  appendToMainSection(renderDayTimeline(hourTimeline, isMetric));
+
+  let nextWeek = getNextDaysInfo(rawData);
+  appendToMainSection(renderNextDays(nextWeek));
+};
 
 const appendToMainSection = (component) => {
   mainSection.appendChild(component);

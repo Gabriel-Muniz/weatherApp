@@ -1,4 +1,6 @@
-function renderMainInfo(conditions) {
+import { getUnit } from "../logic/unitHandler.js";
+
+function renderMainInfo(conditions, unit) {
   console.log(conditions);
 
   const mainInfo = document.createElement("div");
@@ -6,7 +8,7 @@ function renderMainInfo(conditions) {
   mainInfo.innerHTML = `
         <p>${conditions.address}</p>
         <img src="https://placehold.co/200x200" alt="" />
-        <p><span>${conditions.temp}</span><span>°C</span></p>
+        <p><span>${conditions.temp}</span>°<span>${getUnit(unit)}</span></p>
         ${checkAlerts(conditions.alerts)}
     `;
 
@@ -20,14 +22,14 @@ function checkAlerts(alertsArray) {
   return "";
 }
 
-function renderSecondaryInfo(weatherData) {
+function renderSecondaryInfo(weatherData, unit) {
   const secondaryInfo = document.createElement("div");
   secondaryInfo.className = "secondary-info";
   secondaryInfo.innerHTML = `
     <ul>
         <li>Rain: <span class="info-data">${weatherData.precipProb}%</span></li>
         <li>Humidity: <span class="info-data">${weatherData.humidity}%</span></li>
-        <li>Wind: <span class="info-data">${weatherData.windSpeed}Km/h</span></li>
+        <li>Wind: <span class="info-data">${weatherData.windSpeed}${getUnit(unit, true)}</span></li>
     </ul>
   `;
 
@@ -44,7 +46,7 @@ function renderComplementaryInfo(weatherData) {
   return complementaryInfo;
 }
 
-function renderDayTimeline(weatherData) {
+function renderDayTimeline(weatherData, unit) {
   const dayTimeline = document.createElement("div");
   dayTimeline.className = "day-timeline";
 
@@ -53,7 +55,7 @@ function renderDayTimeline(weatherData) {
     timelineSection.className = "timeline-section";
 
     timelineSection.innerHTML = `
-        <span class="timeline-temp">${hourTemp.temp}º</span>
+        <span class="timeline-temp">${hourTemp.temp}°${getUnit(unit)}</span>
         <span class="timeline-hour">${hourTemp.hour}</span>`;
 
     dayTimeline.appendChild(timelineSection);
