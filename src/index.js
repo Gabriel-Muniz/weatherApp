@@ -1,8 +1,8 @@
 import "./styles/reset.css";
 import "./styles/style.css";
 import { getWeatherData } from "./api/weatherAPI.js";
-import { renderMainInfo } from "./dom/render.js";
-import { getMainInfo } from "./logic/processWeather.js";
+import { renderMainInfo, renderSecondaryInfo } from "./dom/render.js";
+import { getMainInfo, getSecondaryInfo } from "./logic/processWeather.js";
 
 const inPlace = document.querySelector("#inPlace");
 const btnSearch = document.querySelector(".btn-search");
@@ -14,10 +14,12 @@ const searchHandler = (e) => {
   getWeatherData(userQuery)
     .then((response) => {
       rawData = response;
+
+      let secondaryData = getSecondaryInfo(rawData);
+      appendToMainSection(renderSecondaryInfo(secondaryData));
+
       let mainData = getMainInfo(rawData);
       appendToMainSection(renderMainInfo(mainData));
-      
-
     })
     .catch((err) => console.log(err));
 

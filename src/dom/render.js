@@ -13,11 +13,25 @@ function renderMainInfo(conditions) {
   return mainInfo;
 }
 
-function checkAlerts(alertsArray) {       
+function checkAlerts(alertsArray) {
   if (alertsArray.length > 0) {
     return '<img class="alert-icon position-absolute" src="https://placehold.co/50x50" alt="" />';
   }
-  return ''
+  return "";
 }
 
-export { renderMainInfo };
+function renderSecondaryInfo(weatherData) {
+  const secondaryInfo = document.createElement("div");
+  secondaryInfo.className = "secondary-info";
+  secondaryInfo.innerHTML = `
+    <ul>
+        <li>Rain: <span class="info-data">${weatherData.precipProb}%</span></li>
+        <li>Humidity: <span class="info-data">${weatherData.humidity}%</span></li>
+        <li>Wind: <span class="info-data">${weatherData.windSpeed}Km/h</span></li>
+    </ul>
+  `;
+
+  return secondaryInfo;
+}
+
+export { renderMainInfo, renderSecondaryInfo };

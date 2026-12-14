@@ -12,4 +12,12 @@ function getMainInfo(weatherObj) {
   };
 }
 
-export { getMainInfo };
+function getSecondaryInfo(weatherObj) {
+  return {
+    precipProb: weatherObj.currentConditions.precipprob,
+    humidity: weatherObj.currentConditions.humidity,
+    windSpeed: weatherObj.currentConditions.windspeed,
+  };
+}
+
+export { getMainInfo, getSecondaryInfo };
