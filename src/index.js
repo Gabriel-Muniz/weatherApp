@@ -21,8 +21,8 @@ const searchHandler = (e) => {
       let mainData = getMainInfo(rawData);
       appendToMainSection(renderMainInfo(mainData));
 
-      let getComplementaryData = getComplementaryInfo(rawData);
-      appendToMainSection(renderComplementaryInfo(getComplementaryData))
+      let complementaryData = getComplementaryInfo(rawData);
+      appendToMainSection(renderComplementaryInfo(complementaryData));
     })
     .catch((err) => console.log(err));
 
