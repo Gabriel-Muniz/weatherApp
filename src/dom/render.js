@@ -8,7 +8,7 @@ function renderMainInfo(conditions, unit) {
   mainInfo.innerHTML = `
         <p>${conditions.address}</p>
         <img src="https://placehold.co/200x200" alt="" />
-        <p><span>${conditions.temp}</span>°<span>${getUnit(unit)}</span></p>
+        <p><span>${formatTemp(conditions.temp)}</span>°<span>${getUnit(unit)}</span></p>
         ${checkAlerts(conditions.alerts)}
     `;
 
@@ -55,7 +55,7 @@ function renderDayTimeline(weatherData, unit) {
     timelineSection.className = "timeline-section";
 
     timelineSection.innerHTML = `
-        <span class="timeline-temp">${hourTemp.temp}°${getUnit(unit)}</span>
+        <span class="timeline-temp">${formatTemp(hourTemp.temp)}°${getUnit(unit)}</span>
         <span class="timeline-hour">${hourTemp.hour}</span>`;
 
     dayTimeline.appendChild(timelineSection);
@@ -75,13 +75,17 @@ function renderNextDays(weatherData) {
     nextDayCard.innerHTML = `
         <p>${day.date}</p>
         <img src="https://placehold.co/100x100" alt="" />
-        <p><span>${day.tempMin}°</span>/<span>${day.tempMax}°</span></p>
+        <p><span>${formatTemp(day.tempMin)}°</span>/<span>${formatTemp(day.tempMax)}°</span></p>
     `;
 
     nextDaysContainer.appendChild(nextDayCard);
   });
 
   return nextDaysContainer;
+}
+
+function formatTemp(temp) {
+  return Number(temp.toFixed());
 }
 
 export {
