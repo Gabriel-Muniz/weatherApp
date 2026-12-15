@@ -100,9 +100,27 @@ footer {
   flex-direction: column;
 }
 
-.alert-icon {
+.alert-container {
+  height: 100px;
+  display: flex;
   top: 60%;
-  left: 90%;
+  left: 70%;
+  width: 500px;
+  gap: 1em;
+}
+
+.alert-icon {
+  height: 3rem;
+  position: relative;
+  cursor: pointer;
+}
+
+.alert-icon:hover + ul {
+  display: block;
+}
+
+.alert-span {
+  position: absolute;
 }
 
 .display-none {

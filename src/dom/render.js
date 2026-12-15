@@ -47,12 +47,27 @@ function checkAlerts(alertsArray) {
 }
 
 function getAlerts(alertsArray) {
+  const alertDiv = document.createElement("div");
+  alertDiv.className = "alert-container position-absolute align-center";
+
   const imgAlert = document.createElement("img");
-  imgAlert.className = "alert-icon position-absolute";
-  imgAlert.src = "https://placehold.co/50x50";
+  setIconPath('alert', imgAlert);
+  imgAlert.className = "alert-icon";
+  
   imgAlert.alt = "Alerts";
 
-  return imgAlert;
+  const alertList = document.createElement("ul");
+  alertList.className = 'alert-list display-none'
+  alertsArray.forEach((alert) => {
+    const alertHeadline = document.createElement("li");
+    alertHeadline.textContent = alert.headline;
+    alertHeadline.className = 'alert-headline'
+
+    alertList.append(alertHeadline);
+  });
+
+  alertDiv.append(imgAlert, alertList);
+  return alertDiv;
 }
 
 function renderSecondaryInfo(weatherData, unit) {
