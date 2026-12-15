@@ -26,7 +26,7 @@ let isMetric = true;
 
 let lastQueriedLocal;
 
-unitSelector.addEventListener("click", (e) => {
+unitSelector.addEventListener("click", () => {
   isMetric = !isMetric;
 
   const unitSelected = unitSelector.querySelector(".unit-selected");
