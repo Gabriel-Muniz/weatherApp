@@ -100,15 +100,27 @@ function renderNextDays(weatherData) {
   weatherData.forEach((day) => {
     const nextDayCard = document.createElement("div");
     nextDayCard.className = "next-day-card border";
-    const formatDay = new Date(day.date).toLocaleDateString("en-US", {
+
+    const formattedDay = new Date(day.date).toLocaleDateString("en-US", {
       weekday: "short",
     });
 
-    nextDayCard.innerHTML = `
-        <p>${formatDay}</p>
-        <img src="https://placehold.co/100x100" alt="" />
-        <p><span>${formatTemp(day.tempMin)}°</span>/<span>${formatTemp(day.tempMax)}°</span></p>
-    `;
+    const paraDayName = document.createElement("p");
+    paraDayName.textContent = formattedDay;
+
+    const weatherIcon = document.createElement("img");
+    setWeatherIcon(day.icon, weatherIcon);
+    weatherIcon.alt = day.iconAlt;
+
+    const paraMinMaxTemp = document.createElement("p");
+    const spanMin = document.createElement("span");
+    spanMin.textContent = formatTemp(day.tempMin) + "°";
+    const spanMax = document.createElement("span");
+    spanMax.textContent = formatTemp(day.tempMax) + "°";
+
+    paraMinMaxTemp.append(spanMin, "/", spanMax);
+
+    nextDayCard.append(paraDayName, weatherIcon, paraMinMaxTemp);
 
     nextDaysContainer.appendChild(nextDayCard);
   });

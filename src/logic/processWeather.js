@@ -46,6 +46,8 @@ function getNextDaysInfo(weatherObj) {
 
   for (let i = 1; i <= 7; i++) {
     auxNextDays.push({
+      icon: weatherObj.days[i].icon,
+      iconAlt: weatherObj.days[i].conditions,
       date: weatherObj.days[i].datetime,
       tempMin: weatherObj.days[i].tempmin,
       tempMax: weatherObj.days[i].tempmax,
