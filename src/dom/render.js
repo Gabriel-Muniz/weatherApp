@@ -2,7 +2,7 @@ import { getUnit } from "../logic/unitHandler.js";
 
 function renderMainInfo(conditions, unit) {
   const mainInfo = document.createElement("div");
-  mainInfo.className = "main-info align-center position-relative";
+  mainInfo.className = "main-info align-center position-relative justify-center display-flex";
 
   const localAddress = document.createElement("p");
   localAddress.textContent = conditions.address;
@@ -54,7 +54,7 @@ function getAlerts(alertsArray) {
 
 function renderSecondaryInfo(weatherData, unit) {
   const secondaryInfo = document.createElement("div");
-  secondaryInfo.className = "secondary-info";
+  secondaryInfo.className = "secondary-info flex-1 justify-center display-flex";
   secondaryInfo.innerHTML = `
     <ul>
         <li>Rain: <span class="info-data">${weatherData.precipProb}%</span></li>
@@ -68,7 +68,7 @@ function renderSecondaryInfo(weatherData, unit) {
 
 function renderComplementaryInfo(weatherData) {
   const complementaryInfo = document.createElement("div");
-  complementaryInfo.className = "complementary-info";
+  complementaryInfo.className = "complementary-info flex-1 justify-center display-flex";
   complementaryInfo.innerHTML = `
     <p>${weatherData.conditions}</p>
   `;
