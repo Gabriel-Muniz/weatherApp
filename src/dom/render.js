@@ -8,7 +8,7 @@ function renderMainInfo(conditions, unit) {
   localAddress.textContent = conditions.address;
 
   const weatherIcon = document.createElement("img");
-  setWeatherIcon(conditions.icon, weatherIcon);
+  setWeaterIcon(conditions.icon, weatherIcon);
   const paraTemp = document.createElement("p");
 
   const tempSpan = document.createElement("span");
@@ -29,7 +29,7 @@ function renderMainInfo(conditions, unit) {
   return mainInfo;
 }
 
-async function setWeatherIcon(icon, imgElement) {
+async function setWeaterIcon(icon, imgElement) {
   await import(`../assets/icons/${icon}.svg`).then((result) => {
     imgElement.src = result.default;
   });
@@ -100,13 +100,10 @@ function renderNextDays(weatherData) {
   weatherData.forEach((day) => {
     const nextDayCard = document.createElement("div");
     nextDayCard.className = "next-day-card border";
-
-    const formattedDay = new Date(day.date).toLocaleDateString("en-US", {
+    const formatDay = new Date(day.date).toLocaleDateString("en-US", {
       weekday: "short",
     });
 
-    const paraDay = document.createElement("p");
-    paraDay.textContent = formattedDay;
     nextDayCard.innerHTML = `
         <p>${formatDay}</p>
         <img src="https://placehold.co/100x100" alt="" />
