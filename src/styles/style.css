@@ -172,12 +172,22 @@ ul {
   display: flex;
   justify-content: space-evenly;
   width: 50%;
+  gap: 1.5em;
 }
 
 .next-day-card {
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   height: min-content;
-  padding: 4px 0;
+  padding: .5em;
+}
+
+.next-days-icons{
+  height: 4.5rem;
+}
+
+.main-weather-icon{
+  height: 10rem;
 }

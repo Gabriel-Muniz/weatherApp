@@ -9,6 +9,7 @@ function renderMainInfo(conditions, unit) {
 
   const weatherIcon = document.createElement("img");
   setWeatherIcon(conditions.icon, weatherIcon);
+  weatherIcon.className = "weather-icon main-weather-icon";
   const paraTemp = document.createElement("p");
 
   const tempSpan = document.createElement("span");
@@ -109,6 +110,7 @@ function renderNextDays(weatherData) {
     paraDayName.textContent = formattedDay;
 
     const weatherIcon = document.createElement("img");
+    weatherIcon.className = "weather-icon next-days-icons";
     setWeatherIcon(day.icon, weatherIcon);
     weatherIcon.alt = day.iconAlt;
 
