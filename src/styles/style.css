@@ -2,6 +2,10 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+
+  transition:
+    background 2s,
+    color 1s;
 }
 
 header {
@@ -109,7 +113,7 @@ footer {
   display: flex;
 }
 
-.flex-1{
+.flex-1 {
   flex: 1;
 }
 
@@ -178,7 +182,7 @@ ul {
   background-color: black;
   border-radius: 2em;
 }
-.timeline-temp{
+.timeline-temp {
   text-align: center;
 }
 .next-days {

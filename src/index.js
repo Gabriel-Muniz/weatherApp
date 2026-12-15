@@ -1,5 +1,6 @@
 import "./styles/reset.css";
 import "./styles/style.css";
+import "./styles/weather.css";
 import { getWeatherData } from "./api/weatherAPI.js";
 
 import {

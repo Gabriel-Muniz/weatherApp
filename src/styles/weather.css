@@ -1,0 +1,75 @@
+
+.clear-day {
+  background-color: #ffcc44;
+}
+.clear-night {
+  background-color: #1f205a;
+  color: white;
+}
+.cloudy {
+  background-color: #889baa;
+}
+.fog {
+  background-color: #c8cfd4;
+}
+.partly-cloudy-day {
+  background-color: #91cdff;
+}
+.partly-cloudy-night {
+  background-color: #28284d;
+  color: white;
+}
+.rain {
+  background-color: #4a617a;
+  color: white;
+}
+.showers-day {
+  background: radial-gradient(circle at 50% -25%, #ffcc44 10%, #91cdff);
+}
+.showers-night {
+  background: radial-gradient(circle at 50% -25%, #1f3b5a 10%, #21272c);
+  color: white;
+}
+.snow-showers-day {
+  background: radial-gradient(
+    circle at 50% -50%,
+    #ffcc44 10%,
+    rgb(229, 243, 255) 90%
+  );
+}
+.snow-showers-night {
+  background: radial-gradient(circle at 25% -25%, #0d2744 10%, #566169);
+  color: white;
+}
+.snow {
+  background-color: #e1f2f3;
+}
+.thunder-rain {
+  background: conic-gradient(
+    at 100% -10%,
+    #404d5a 200deg,
+    rgb(255, 235, 182) 225deg,
+    #404d5a 250deg
+  );
+  color: white;
+}
+.thunder-showers-days {
+  background: conic-gradient(
+    at 100% -10%,
+    #7e8e9e 200deg,
+    rgb(255, 235, 182) 225deg,
+    #7e8e9e 250deg
+  );
+}
+.thunder-showers-night {
+  background: conic-gradient(
+    at 100% -10%,
+    #151a36 200deg,
+    rgb(200, 226, 241) 225deg,
+    #151a36 250deg
+  );
+  color: white;
+}
+.wind {
+  background-color: #f5fbff;
+}

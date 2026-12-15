@@ -2,7 +2,8 @@ import { getUnit } from "../logic/unitHandler.js";
 
 function renderMainInfo(conditions, unit) {
   const mainInfo = document.createElement("div");
-  mainInfo.className = "main-info align-center position-relative justify-center display-flex";
+  mainInfo.className =
+    "main-info align-center position-relative justify-center display-flex";
 
   const localAddress = document.createElement("p");
   localAddress.textContent = conditions.address;
@@ -27,6 +28,8 @@ function renderMainInfo(conditions, unit) {
   if (isThereAlerts) {
     mainInfo.append(getAlerts(conditions.alerts));
   }
+
+  setBodyClass(conditions.icon);
   return mainInfo;
 }
 
@@ -68,7 +71,8 @@ function renderSecondaryInfo(weatherData, unit) {
 
 function renderComplementaryInfo(weatherData) {
   const complementaryInfo = document.createElement("div");
-  complementaryInfo.className = "complementary-info flex-1 justify-center display-flex";
+  complementaryInfo.className =
+    "complementary-info flex-1 justify-center display-flex";
   complementaryInfo.innerHTML = `
     <p>${weatherData.conditions}</p>
   `;
@@ -149,6 +153,11 @@ function renderNextDays(weatherData) {
 
 function formatTemp(temp) {
   return Number(temp.toFixed());
+}
+
+function setBodyClass(className) {
+  const body = document.querySelector("body");
+  body.className = className;
 }
 
 export {
