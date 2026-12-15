@@ -8,7 +8,7 @@ function renderMainInfo(conditions, unit) {
   localAddress.textContent = conditions.address;
 
   const weatherIcon = document.createElement("img");
-  setWeaterIcon(conditions.icon, weatherIcon);
+  setWeatherIcon(conditions.icon, weatherIcon);
   const paraTemp = document.createElement("p");
 
   const tempSpan = document.createElement("span");
@@ -29,7 +29,7 @@ function renderMainInfo(conditions, unit) {
   return mainInfo;
 }
 
-async function setWeaterIcon(icon, imgElement) {
+async function setWeatherIcon(icon, imgElement) {
   await import(`../assets/icons/${icon}.svg`).then((result) => {
     imgElement.src = result.default;
   });
