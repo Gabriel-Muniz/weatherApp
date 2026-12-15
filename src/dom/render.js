@@ -1,25 +1,54 @@
 import { getUnit } from "../logic/unitHandler.js";
 
 function renderMainInfo(conditions, unit) {
-  console.log(conditions);
-
   const mainInfo = document.createElement("div");
   mainInfo.className = "main-info align-center position-relative";
-  mainInfo.innerHTML = `
-        <p>${conditions.address}</p>
-        <img src="https://placehold.co/200x200" alt="" />
-        <p><span>${formatTemp(conditions.temp)}</span>°<span>${getUnit(unit)}</span></p>
-        ${checkAlerts(conditions.alerts)}
-    `;
 
+  const localAddress = document.createElement("p");
+  localAddress.textContent = conditions.address;
+
+  const weatherIcon = document.createElement("img");
+  setWeaterIcon(conditions.icon, weatherIcon);
+  const paraTemp = document.createElement("p");
+
+  const tempSpan = document.createElement("span");
+  tempSpan.textContent = formatTemp(conditions.temp);
+
+  const unitSpan = document.createElement("span");
+  unitSpan.textContent = "°" + getUnit(unit);
+
+  paraTemp.append(tempSpan, unitSpan);
+
+  mainInfo.append(localAddress, weatherIcon, paraTemp);
+
+  const isThereAlerts = checkAlerts(conditions.alerts);
+
+  if (isThereAlerts) {
+    mainInfo.append(getAlerts(conditions.alerts));
+  }
   return mainInfo;
+}
+
+async function setWeaterIcon(icon, imgElement) {
+  await import(`../assets/icons/${icon}.svg`).then((result) => {
+    imgElement.src = result.default;
+  });
 }
 
 function checkAlerts(alertsArray) {
   if (alertsArray.length > 0) {
-    return '<img class="alert-icon position-absolute" src="https://placehold.co/50x50" alt="" />';
+    return true;
   }
-  return "";
+  return false;
+}
+
+function getAlerts(alertsArray) {
+  const imgAlert = document.createElement("img");
+  imgAlert.className = "alert-icon position-absolute";
+  imgAlert.src = "https://placehold.co/50x50";
+  imgAlert.alt = "Alerts";
+
+  return imgAlert;
 }
 
 function renderSecondaryInfo(weatherData, unit) {

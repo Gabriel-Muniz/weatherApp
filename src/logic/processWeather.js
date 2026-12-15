@@ -8,6 +8,7 @@ function getMainInfo(weatherObj) {
     humidity: weatherObj.currentConditions.humidity,
     conditions: weatherObj.currentConditions.conditions,
     temp: weatherObj.currentConditions.temp,
+    icon: weatherObj.currentConditions.icon,
     alerts: weatherObj.alerts,
   };
 }
