@@ -35,7 +35,8 @@ function getHourTimeline(weatherObj) {
     const auxHour = auxDay.hours[i];
     const temp = auxHour.temp;
     const hour = auxHour.datetime.slice(0,5);
-    dayHours.push({ temp, hour });
+    const icon = auxHour.icon;
+    dayHours.push({ temp, hour, icon });
   }
 
   return dayHours;

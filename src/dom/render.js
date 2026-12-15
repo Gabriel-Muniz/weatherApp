@@ -78,15 +78,32 @@ function renderComplementaryInfo(weatherData) {
 
 function renderDayTimeline(weatherData, unit) {
   const dayTimeline = document.createElement("div");
-  dayTimeline.className = "day-timeline";
+  dayTimeline.className = "day-timeline align-center";
 
   weatherData.forEach((hourTemp) => {
     const timelineSection = document.createElement("div");
     timelineSection.className = "timeline-section";
 
-    timelineSection.innerHTML = `
-        <span class="timeline-temp">${formatTemp(hourTemp.temp)}°${getUnit(unit)}</span>
-        <span class="timeline-hour">${hourTemp.hour}</span>`;
+    const tempIconContainer = document.createElement("div");
+    tempIconContainer.className = "display-flex justify-center flex-column";
+
+    const weatherIcon = document.createElement("img");
+    weatherIcon.className = "weather-icon timeline-weather-icon";
+    setWeatherIcon(hourTemp.icon, weatherIcon);
+
+    const tempSpan = document.createElement("span");
+    tempSpan.className = "timeline-temp";
+    tempSpan.textContent = `${formatTemp(hourTemp.temp)}°${getUnit(unit)}`;
+
+    tempIconContainer.append(weatherIcon, tempSpan);
+
+    const hourSpan = document.createElement("span");
+    hourSpan.className = "timeline-hour";
+    hourSpan.textContent = hourTemp.hour;
+    /* timelineSection.innerHTML = `
+        <span class="timeline-hour">${hourTemp.hour}</span>`; */
+
+    timelineSection.append(tempIconContainer, hourSpan);
 
     dayTimeline.appendChild(timelineSection);
   });

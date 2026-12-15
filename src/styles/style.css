@@ -105,6 +105,13 @@ footer {
   display: none;
 }
 
+.display-flex {
+  display: flex;
+}
+.flex-column {
+  flex-direction: column;
+}
+
 .align-center {
   align-items: center;
 }
@@ -131,36 +138,40 @@ ul {
   position: relative;
   display: flex;
   justify-content: space-between;
-  height: 70px;
-  width: 80%;
+  height: 100px;
+  width: 100%;
+  padding: 0 10%;
 }
 
 .day-timeline::before {
   position: absolute;
   content: "";
-  top: calc(50% - 3px);
-
-  width: 100%;
+  bottom: 2rem;
+  width: 80%;
   height: 3px;
   background-color: black;
+  border-radius: 2em;
 }
 
 .timeline-section {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  height: inherit;
+  padding: 0 1em;
+  gap: 1rem;
 }
 
 .timeline-section::before {
   position: absolute;
   content: "";
-  top: 33%;
+  bottom: 1.5em;
   left: calc(50% - 3px);
-  height: 33%;
+  height: 20%;
   width: 3px;
   background-color: black;
+  border-radius: 2em;
 }
 
 .next-days {
