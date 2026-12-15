@@ -172,13 +172,15 @@ ul {
   position: absolute;
   content: "";
   bottom: 1.5em;
-  left: calc(50% - 3px);
+  left: calc(50% - 2px);
   height: 20%;
-  width: 3px;
+  width: 4px;
   background-color: black;
   border-radius: 2em;
 }
-
+.timeline-temp{
+  text-align: center;
+}
 .next-days {
   display: flex;
   justify-content: space-evenly;
