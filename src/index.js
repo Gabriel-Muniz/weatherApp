@@ -39,7 +39,7 @@ unitSelector.addEventListener("click", (e) => {
 });
 
 const searchHandler = (e) => {
-  const userQuery = (inPlace.value === '') ? undefined : inPlace.value;
+  const userQuery = inPlace.value === "" ? undefined : inPlace.value;
   lastQueriedLocal = userQuery;
 
   getWeatherData(userQuery, isMetric)
@@ -57,22 +57,17 @@ const mainSection = document.querySelector("main");
 
 const successfulResponseHandler = (response) => {
   let rawData = response;
+  let secondaryData = getSecondaryInfo(rawData);
+  let mainData = getMainInfo(rawData);
+  let complementaryData = getComplementaryInfo(rawData);
+  let hourTimeline = getHourTimeline(rawData);
+  let nextWeek = getNextDaysInfo(rawData);
 
   cleanMainSection();
-
-  let secondaryData = getSecondaryInfo(rawData);
   appendToMainSection(renderSecondaryInfo(secondaryData, isMetric));
-
-  let mainData = getMainInfo(rawData);
   appendToMainSection(renderMainInfo(mainData, isMetric));
-
-  let complementaryData = getComplementaryInfo(rawData);
   appendToMainSection(renderComplementaryInfo(complementaryData));
-
-  let hourTimeline = getHourTimeline(rawData);
   appendToMainSection(renderDayTimeline(hourTimeline, isMetric));
-
-  let nextWeek = getNextDaysInfo(rawData);
   appendToMainSection(renderNextDays(nextWeek));
 };
 
