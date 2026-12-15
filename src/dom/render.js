@@ -9,7 +9,7 @@ function renderMainInfo(conditions, unit) {
   localAddress.textContent = conditions.address;
 
   const weatherIcon = document.createElement("img");
-  setWeatherIcon(conditions.icon, weatherIcon);
+  setIconPath(conditions.icon, weatherIcon);
   weatherIcon.className = "weather-icon main-weather-icon";
   const paraTemp = document.createElement("p");
 
@@ -33,7 +33,7 @@ function renderMainInfo(conditions, unit) {
   return mainInfo;
 }
 
-async function setWeatherIcon(icon, imgElement) {
+async function setIconPath(icon, imgElement) {
   await import(`../assets/icons/${icon}.svg`).then((result) => {
     imgElement.src = result.default;
   });
@@ -93,7 +93,7 @@ function renderDayTimeline(weatherData, unit) {
 
     const weatherIcon = document.createElement("img");
     weatherIcon.className = "weather-icon timeline-weather-icon";
-    setWeatherIcon(hourTemp.icon, weatherIcon);
+    setIconPath(hourTemp.icon, weatherIcon);
 
     const tempSpan = document.createElement("span");
     tempSpan.className = "timeline-temp";
@@ -132,7 +132,7 @@ function renderNextDays(weatherData) {
 
     const weatherIcon = document.createElement("img");
     weatherIcon.className = "weather-icon next-days-icons";
-    setWeatherIcon(day.icon, weatherIcon);
+    setIconPath(day.icon, weatherIcon);
     weatherIcon.alt = day.iconAlt;
 
     const paraMinMaxTemp = document.createElement("p");
