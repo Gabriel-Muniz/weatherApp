@@ -181,10 +181,22 @@ async function setBodyBackground(weatherCondition) {
   );
 }
 
+const mainSection = document.querySelector("main");
+
+const appendToMainSection = (component) => {
+  mainSection.appendChild(component);
+};
+
+const cleanMainSection = () => {
+  mainSection.innerHTML = "";
+};
+
 export {
   renderMainInfo,
   renderSecondaryInfo,
   renderComplementaryInfo,
   renderDayTimeline,
   renderNextDays,
+  appendToMainSection,
+  cleanMainSection
 };
