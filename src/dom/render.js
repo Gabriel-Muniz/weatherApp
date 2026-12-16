@@ -2,19 +2,22 @@ import { getUnit } from "../logic/unitHandler.js";
 
 function renderMainInfo(conditions, unit) {
   const mainInfo = document.createElement("div");
-  mainInfo.className =
-    "main-info align-center position-relative justify-center display-flex";
+  mainInfo.className = "main-info";
 
   const localAddress = document.createElement("p");
   localAddress.textContent = conditions.address;
+  localAddress.className = "local-address";
 
   const weatherIcon = document.createElement("img");
   setIconPath(conditions.icon, weatherIcon);
   weatherIcon.className = "weather-icon main-weather-icon";
+
   const paraTemp = document.createElement("p");
+  paraTemp.className = "output-current-temp";
 
   const tempSpan = document.createElement("span");
   tempSpan.textContent = formatTemp(conditions.temp);
+  tempSpan.className = "bold-text";
 
   const unitSpan = document.createElement("span");
   unitSpan.textContent = "°" + getUnit(unit);
@@ -72,12 +75,12 @@ function getAlerts(alertsArray) {
 
 function renderSecondaryInfo(weatherData, unit) {
   const secondaryInfo = document.createElement("div");
-  secondaryInfo.className = "secondary-info flex-1 justify-center display-flex";
+  secondaryInfo.className = "secondary-info";
   secondaryInfo.innerHTML = `
     <ul>
-        <li>Rain: <span class="info-data">${weatherData.precipProb}%</span></li>
-        <li>Humidity: <span class="info-data">${weatherData.humidity}%</span></li>
-        <li>Wind: <span class="info-data">${weatherData.windSpeed}${getUnit(unit, true)}</span></li>
+        <li><span class="info-data">Rain: ${weatherData.precipProb}%</span></li>
+        <li><span class="info-data">Humidity: ${weatherData.humidity}%</span></li>
+        <li><span class="info-data">Wind: ${weatherData.windSpeed}${getUnit(unit, true)}</span></li>
     </ul>
   `;
 
@@ -86,10 +89,11 @@ function renderSecondaryInfo(weatherData, unit) {
 
 function renderComplementaryInfo(weatherData) {
   const complementaryInfo = document.createElement("div");
-  complementaryInfo.className =
-    "complementary-info flex-1 justify-center display-flex";
+  complementaryInfo.className = "complementary-info";
   complementaryInfo.innerHTML = `
-    <p>${weatherData.conditions}</p>
+    <ul>
+      <li><span class="info-data">${weatherData.conditions}</span></li>
+    </ul>
   `;
 
   return complementaryInfo;
@@ -198,5 +202,5 @@ export {
   renderDayTimeline,
   renderNextDays,
   appendToMainSection,
-  cleanMainSection
+  cleanMainSection,
 };
