@@ -29,7 +29,7 @@ function renderMainInfo(conditions, unit) {
     mainInfo.append(getAlerts(conditions.alerts));
   }
 
-  setBodyClass(conditions.icon);
+  setBodyBackground(conditions.icon);
   return mainInfo;
 }
 
@@ -51,17 +51,17 @@ function getAlerts(alertsArray) {
   alertDiv.className = "alert-container position-absolute align-center";
 
   const imgAlert = document.createElement("img");
-  setIconPath('alert', imgAlert);
+  setIconPath("alert", imgAlert);
   imgAlert.className = "alert-icon";
-  
+
   imgAlert.alt = "Alerts";
 
   const alertList = document.createElement("ul");
-  alertList.className = 'alert-list display-none'
+  alertList.className = "alert-list display-none";
   alertsArray.forEach((alert) => {
     const alertHeadline = document.createElement("li");
     alertHeadline.textContent = alert.headline;
-    alertHeadline.className = 'alert-headline'
+    alertHeadline.className = "alert-headline";
 
     alertList.append(alertHeadline);
   });
@@ -170,9 +170,15 @@ function formatTemp(temp) {
   return Number(temp.toFixed());
 }
 
-function setBodyClass(className) {
+async function setBodyBackground(weatherCondition) {
   const body = document.querySelector("body");
-  body.className = className;
+  body.className = weatherCondition;
+
+  await import(`../assets/backgroundImages/${weatherCondition}.jpg`).then(
+    (result) => {
+      body.style.backgroundImage = `url(${result.default})`;
+    },
+  );
 }
 
 export {
