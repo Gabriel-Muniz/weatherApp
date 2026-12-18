@@ -348,3 +348,41 @@ ul {
   position: absolute;
   content: "";
 }
+
+.loading-info {
+  border: 1px rgba(255, 252, 252, 0.518) solid;
+  display: flex;
+  flex-direction: column;
+  gap: 2em;
+  padding: 4em 8em;
+  border-radius: 5em;
+}
+
+.footer::after,
+.loading-info:after {
+  content: none;
+}
+
+.spinning-wheel {
+  width: 250px;
+  height: 250px;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.504));
+  border-radius: 50%;
+  border: 1px solid white;
+
+  animation: loading 2s linear infinite;
+
+  mask-image:
+    radial-gradient(transparent 50%, black 50%),
+    conic-gradient(black, transparent 95%);
+  mask-composite: subtract;
+}
+
+@keyframes loading {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -18,6 +18,7 @@ import {
   cleanMainSection,
   setTranslucentClass,
   setBodyBackground,
+  renderLoadingScreen,
 } from "../dom/render.js";
 
 const inPlace = document.querySelector("#inPlace");
@@ -47,8 +48,11 @@ const searchHandler = (e) => {
   const userQuery = inPlace.value === "" ? undefined : inPlace.value;
   lastQueriedLocal = userQuery;
 
+  appendToMainSection(renderLoadingScreen());
   getWeatherData(userQuery, isMetric)
-    .then((response) => successfulResponseHandler(response))
+    .then((response) => {
+      successfulResponseHandler(response);
+    })
     .catch((err) => console.log(err));
 
   inPlace.value = "";

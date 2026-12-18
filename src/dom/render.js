@@ -213,6 +213,21 @@ const cleanMainSection = () => {
   mainSection.innerHTML = "";
 };
 
+function renderLoadingScreen() {
+  cleanMainSection();
+  
+  const loadingScreen = document.createElement("div");
+  loadingScreen.className = "loading-screen";
+  loadingScreen.innerHTML = `
+      <div class="loading-info translucent-panel">
+        <h1>Looking at the sky</h1>
+        <div class="spinning-wheel"></div>
+      </div>
+    `;
+
+  return loadingScreen;
+}
+
 export {
   renderMainInfo,
   renderSecondaryInfo,
@@ -223,4 +238,5 @@ export {
   cleanMainSection,
   setTranslucentClass,
   setBodyBackground,
+  renderLoadingScreen,
 };
