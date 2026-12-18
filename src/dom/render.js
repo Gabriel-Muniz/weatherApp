@@ -236,9 +236,9 @@ function renderLoadingScreen() {
 }
 
 function getBackgroundPhotoCredits(icon) {
-  const oldCredits =  document.querySelector('.credits-span');
+  const oldCredits = document.querySelector(".credits-span");
 
-  if(oldCredits){
+  if (oldCredits) {
     oldCredits.remove();
   }
 
