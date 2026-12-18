@@ -1,6 +1,4 @@
 function getMainInfo(weatherObj) {
-  console.log(weatherObj);
-
   return {
     address: weatherObj.resolvedAddress,
     cloudCover: weatherObj.currentConditions.cloudcover,

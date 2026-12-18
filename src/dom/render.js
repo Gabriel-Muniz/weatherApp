@@ -200,7 +200,6 @@ function setTranslucentClass(isRendered = false) {
   translucentElements.forEach((element) => {
     if (isRendered) {
       const [mainClass, translucentClass] = [...element.className.split(" ")];
-      console.log(mainClass, translucentClass);
 
       element.className = `${mainClass} ${translucentClass}`;
     }

@@ -87,8 +87,6 @@ const toolTipMouseEnter = (e) => {
     const iconRect = e.target.getBoundingClientRect();
     const listRect = alertList.getBoundingClientRect();
 
-    console.log(iconRect, listRect);
-
     alertList.style.top = `${iconRect.y - listRect.height - 10}px`;
     alertList.style.left = `${iconRect.x - listRect.width / 2 + iconRect.width / 2}px`;
   }
