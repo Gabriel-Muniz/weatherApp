@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(self.webpackChunkbasictemplate)?self.webpackChunkbasictemplate:self.webpackChunkbasictemplate=[]).push([[275],{275(e,a,s){e.exports=s.p+"4746d04443af6603e0c9.jpg"}}]);
