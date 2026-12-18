@@ -104,8 +104,13 @@ function renderComplementaryInfo(weatherData) {
 }
 
 function renderDayTimeline(weatherData, unit) {
+  const timelineWrapper = document.createElement("div");
+  timelineWrapper.className = 'timeline-wrapper'
+
   const dayTimeline = document.createElement("div");
-  dayTimeline.className = "day-timeline align-center";
+  dayTimeline.className = "day-timeline translucent-panel";
+
+  timelineWrapper.append(dayTimeline);
 
   weatherData.forEach((hourTemp) => {
     const timelineSection = document.createElement("div");
@@ -135,7 +140,7 @@ function renderDayTimeline(weatherData, unit) {
     dayTimeline.appendChild(timelineSection);
   });
 
-  return dayTimeline;
+  return timelineWrapper;
 }
 
 function renderNextDays(weatherData) {
@@ -215,7 +220,7 @@ const cleanMainSection = () => {
 
 function renderLoadingScreen() {
   cleanMainSection();
-  
+
   const loadingScreen = document.createElement("div");
   loadingScreen.className = "loading-screen";
   loadingScreen.innerHTML = `

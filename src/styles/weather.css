@@ -155,9 +155,8 @@
     );
 
   --container-shadow: 0 2px rgb(5 32 108), 0px 4px 20px 10px rgb(7 0 0 / 72.6%);
-  --backdrop-weather: blur(6px) saturate(120%) hue-rotate(10deg);
+  --backdrop-weather: blur(16px) saturate(120%) brightness(130%) hue-rotate(10deg);
   --box-shadow-weather: inset 0 0 200px 0px rgb(9 41 21 / 10%);
-  --icon-color: invert(1);
 }
 
 .translucent-showers-day {
