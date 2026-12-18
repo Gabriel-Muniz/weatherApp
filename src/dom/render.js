@@ -1,5 +1,6 @@
 import { getUnit } from "../logic/unitHandler.js";
 import { toolTipMouseEnter, toolTipMouseOut } from "./events.js";
+import photoCredits from "../utils/photos.json";
 
 function renderMainInfo(conditions, unit) {
   const mainInfo = document.createElement("div");
@@ -105,7 +106,7 @@ function renderComplementaryInfo(weatherData) {
 
 function renderDayTimeline(weatherData, unit) {
   const timelineWrapper = document.createElement("div");
-  timelineWrapper.className = 'timeline-wrapper'
+  timelineWrapper.className = "timeline-wrapper";
 
   const dayTimeline = document.createElement("div");
   dayTimeline.className = "day-timeline translucent-panel";
@@ -192,6 +193,8 @@ async function setBodyBackground(weatherCondition) {
       body.style.backgroundImage = `url(${result.default})`;
     },
   );
+
+  appendToMainSection(getBackgroundPhotoCredits(weatherCondition));
 }
 
 function setTranslucentClass(isRendered = false) {
@@ -230,6 +233,35 @@ function renderLoadingScreen() {
     `;
 
   return loadingScreen;
+}
+
+function getBackgroundPhotoCredits(icon) {
+  const oldCredits =  document.querySelector('.credits-span');
+
+  if(oldCredits){
+    oldCredits.remove();
+  }
+
+  const photos = photoCredits.photos;
+  const currentPhoto = photos.find((photo) => photo.weatherCondition === icon);
+
+  const [authorName, authorProfile, photoId] = [
+    currentPhoto.photographer.name,
+    currentPhoto.photographer.profile,
+    currentPhoto.id,
+  ];
+
+  const creditsSpan = document.createElement("span");
+  creditsSpan.className = "credits-span translucent-panel";
+  creditsSpan.innerHTML = `
+    <a href="${photoCredits.website}fotografias/${photoId}">Photo </a>
+    by 
+    <a href="${photoCredits.website}${authorProfile}">${authorName}
+    </a> on 
+    <a href="${photoCredits.website}"> ${photoCredits.source}
+    </a>`;
+
+  return creditsSpan;
 }
 
 export {

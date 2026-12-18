@@ -417,6 +417,14 @@ select{
   padding-left:  0.5em;
 }
 
+.credits-span{
+  position: absolute;
+  bottom: 50px;
+  right: 0;
+padding: 5px;
+  font-size: .9em;
+}
+
 @keyframes loading {
   from {
     transform: rotate(0deg);
