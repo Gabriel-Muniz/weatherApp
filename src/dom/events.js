@@ -82,13 +82,15 @@ const toolTipMouseEnter = (e) => {
     console.log(iconRect, listRect);
 
     alertList.style.top = `${iconRect.y - listRect.height - 10}px`;
-    alertList.style.left = `${iconRect.x -listRect.width / 2 + iconRect.width / 2}px`;
+    alertList.style.left = `${iconRect.x - listRect.width / 2 + iconRect.width / 2}px`;
   }
 };
 
 const toolTipMouseOut = (e) => {
-  const alertList = document.querySelector(".alert-list");
-  alertList.style.display = "none";
+  if (e.target.classList.contains("alert-icon")) {
+    const alertList = document.querySelector(".alert-list");
+    alertList.style.display = "none";
+  }
 };
 
 btnSearch.addEventListener("click", searchHandler);
