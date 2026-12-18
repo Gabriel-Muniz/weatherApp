@@ -17,15 +17,19 @@ import {
   appendToMainSection,
   cleanMainSection,
   setTranslucentClass,
+  setBodyBackground,
 } from "../dom/render.js";
 
 const inPlace = document.querySelector("#inPlace");
 const btnSearch = document.querySelector(".btn-search");
 const unitSelector = document.querySelector(".unit-selector");
+const inCondition = document.querySelector("#inCondition");
 
 let isMetric = true;
 
 let lastQueriedLocal;
+
+inCondition.addEventListener("change", changePageStyling);
 
 unitSelector.addEventListener("click", () => {
   isMetric = !isMetric;
@@ -92,6 +96,11 @@ const toolTipMouseOut = (e) => {
     alertList.style.display = "none";
   }
 };
+
+function changePageStyling(e) {
+  setBodyBackground(e.target.value);
+  setTranslucentClass(true);
+}
 
 btnSearch.addEventListener("click", searchHandler);
 

@@ -58,8 +58,8 @@ function getAlerts(alertsArray) {
   setIconPath("alert", imgAlert);
   imgAlert.className = "alert-icon";
 
-  imgAlert.addEventListener('mouseenter', toolTipMouseEnter);
-  imgAlert.addEventListener('mouseout', toolTipMouseOut);
+  imgAlert.addEventListener("mouseenter", toolTipMouseEnter);
+  imgAlert.addEventListener("mouseout", toolTipMouseOut);
 
   imgAlert.alt = "Alerts";
 
@@ -189,12 +189,18 @@ async function setBodyBackground(weatherCondition) {
   );
 }
 
-function setTranslucentClass(){
-  const translucentElements = document.querySelectorAll('.translucent');
-  const bodyBackgroundClass = document.querySelector('body').className;
-  translucentElements.forEach(element => {
-    element.classList.add(`translucent-${bodyBackgroundClass}`)
-  })
+function setTranslucentClass(isRendered = false) {
+  const translucentElements = document.querySelectorAll(".translucent");
+  const bodyBackgroundClass = document.querySelector("body").className;
+  translucentElements.forEach((element) => {
+    if (isRendered) {
+      const [mainClass, translucentClass] = [...element.className.split(" ")];
+      console.log(mainClass, translucentClass);
+
+      element.className = `${mainClass} ${translucentClass}`;
+    }
+    element.classList.add(`translucent-${bodyBackgroundClass}`);
+  });
 }
 
 const mainSection = document.querySelector("main");
@@ -215,5 +221,6 @@ export {
   renderNextDays,
   appendToMainSection,
   cleanMainSection,
-  setTranslucentClass
+  setTranslucentClass,
+  setBodyBackground,
 };
