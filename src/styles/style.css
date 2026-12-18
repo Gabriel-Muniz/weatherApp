@@ -4,11 +4,11 @@ body {
   min-height: 100vh;
 
   transition:
-    background 2s,
+    background 3s,
     color 1s;
 }
 
-header {
+.header {
   display: flex;
   align-items: center;
   justify-content: space-evenly;
@@ -88,7 +88,7 @@ main {
   align-items: center;
 }
 
-footer {
+.footer {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -193,7 +193,7 @@ ul {
   list-style: none;
 }
 
-.info-list{
+.info-list {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -202,7 +202,7 @@ ul {
   aspect-ratio: 1;
 }
 
-.info-data{
+.info-data {
   font-size: 1.5em;
 }
 
@@ -270,4 +270,56 @@ ul {
 
 .main-weather-icon {
   height: 10rem;
+}
+
+.translucent {
+  position: relative;
+  overflow: hidden;
+
+  box-shadow: var(--container-shadow);
+
+  border-radius: 15%;
+
+  transition: all .5s ease;
+}
+
+.translucent > * {
+  z-index: 1;
+}
+
+.translucent::before {
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  backdrop-filter: var(--backdrop-weather);
+  scale: 120%;
+}
+
+.translucent::after {
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+
+  box-shadow: var(--box-shadow-weather);
+}
+
+.translucent-panel {
+  position: relative;
+  backdrop-filter: blur(16px) saturate(150%);
+  background-color: rgba(122, 122, 122, 0.5);
+}
+
+.translucent-panel::after {
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 5px;
+  background-color: rgba(250, 250, 250, 0.323);
+  backdrop-filter: blur(10px);
+}
+
+*::before,
+*::after {
+  position: absolute;
+  content: "";
 }

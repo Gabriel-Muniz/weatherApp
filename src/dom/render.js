@@ -2,7 +2,7 @@ import { getUnit } from "../logic/unitHandler.js";
 
 function renderMainInfo(conditions, unit) {
   const mainInfo = document.createElement("div");
-  mainInfo.className = "main-info";
+  mainInfo.className = "main-info translucent";
 
   const localAddress = document.createElement("p");
   localAddress.textContent = conditions.address;
@@ -77,7 +77,7 @@ function renderSecondaryInfo(weatherData, unit) {
   const secondaryInfo = document.createElement("div");
   secondaryInfo.className = "secondary-info";
   secondaryInfo.innerHTML = `
-    <ul>
+    <ul class="info-list translucent">
         <li><span class="info-data">Rain: ${weatherData.precipProb}%</span></li>
         <li><span class="info-data">Humidity: ${weatherData.humidity}%</span></li>
         <li><span class="info-data">Wind: ${weatherData.windSpeed}${getUnit(unit, true)}</span></li>
@@ -91,7 +91,7 @@ function renderComplementaryInfo(weatherData) {
   const complementaryInfo = document.createElement("div");
   complementaryInfo.className = "complementary-info";
   complementaryInfo.innerHTML = `
-    <ul>
+    <ul class="info-list translucent">
       <li><span class="info-data">${weatherData.conditions}</span></li>
     </ul>
   `;
@@ -140,7 +140,7 @@ function renderNextDays(weatherData) {
 
   weatherData.forEach((day) => {
     const nextDayCard = document.createElement("div");
-    nextDayCard.className = "next-day-card border";
+    nextDayCard.className = `next-day-card translucent`;
 
     const formattedDay = new Date(day.date).toLocaleDateString("en-US", {
       weekday: "short",
@@ -185,6 +185,14 @@ async function setBodyBackground(weatherCondition) {
   );
 }
 
+function setTranslucentClass(){
+  const translucentElements = document.querySelectorAll('.translucent');
+  const bodyBackgroundClass = document.querySelector('body').className;
+  translucentElements.forEach(element => {
+    element.classList.add(`translucent-${bodyBackgroundClass}`)
+  })
+}
+
 const mainSection = document.querySelector("main");
 
 const appendToMainSection = (component) => {
@@ -203,4 +211,5 @@ export {
   renderNextDays,
   appendToMainSection,
   cleanMainSection,
+  setTranslucentClass
 };

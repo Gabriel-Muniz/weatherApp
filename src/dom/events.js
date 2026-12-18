@@ -15,7 +15,8 @@ import {
   renderDayTimeline,
   renderNextDays,
   appendToMainSection,
-  cleanMainSection
+  cleanMainSection,
+  setTranslucentClass
 } from "../dom/render.js";
 
 const inPlace = document.querySelector("#inPlace");
@@ -65,6 +66,8 @@ const successfulResponseHandler = (response) => {
   appendToMainSection(renderComplementaryInfo(complementaryData));
   appendToMainSection(renderDayTimeline(hourTimeline, isMetric));
   appendToMainSection(renderNextDays(nextWeek));
+
+  setTranslucentClass();
 };
 
 btnSearch.addEventListener("click", searchHandler);
