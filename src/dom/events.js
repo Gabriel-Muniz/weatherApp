@@ -16,7 +16,7 @@ import {
   renderNextDays,
   appendToMainSection,
   cleanMainSection,
-  setTranslucentClass
+  setTranslucentClass,
 } from "../dom/render.js";
 
 const inPlace = document.querySelector("#inPlace");
@@ -70,6 +70,27 @@ const successfulResponseHandler = (response) => {
   setTranslucentClass();
 };
 
+const toolTipMouseEnter = (e) => {
+  const alertList = document.querySelector(".alert-list");
+
+  if (e.target.classList.contains("alert-icon")) {
+    alertList.style.display = "block";
+
+    const iconRect = e.target.getBoundingClientRect();
+    const listRect = alertList.getBoundingClientRect();
+
+    console.log(iconRect, listRect);
+
+    alertList.style.top = `${iconRect.y - listRect.height - 10}px`;
+    alertList.style.left = `${iconRect.x -listRect.width / 2 + iconRect.width / 2}px`;
+  }
+};
+
+const toolTipMouseOut = (e) => {
+  const alertList = document.querySelector(".alert-list");
+  alertList.style.display = "none";
+};
+
 btnSearch.addEventListener("click", searchHandler);
 
-export {successfulResponseHandler}
+export { successfulResponseHandler, toolTipMouseEnter, toolTipMouseOut };

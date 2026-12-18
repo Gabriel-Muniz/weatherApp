@@ -1,4 +1,5 @@
 import { getUnit } from "../logic/unitHandler.js";
+import { toolTipMouseEnter, toolTipMouseOut } from "./events.js";
 
 function renderMainInfo(conditions, unit) {
   const mainInfo = document.createElement("div");
@@ -57,10 +58,13 @@ function getAlerts(alertsArray) {
   setIconPath("alert", imgAlert);
   imgAlert.className = "alert-icon";
 
+  imgAlert.addEventListener('mouseenter', toolTipMouseEnter);
+  imgAlert.addEventListener('mouseout', toolTipMouseOut);
+
   imgAlert.alt = "Alerts";
 
   const alertList = document.createElement("ul");
-  alertList.className = "alert-list display-none";
+  alertList.className = "alert-list alert-background";
   alertsArray.forEach((alert) => {
     const alertHeadline = document.createElement("li");
     alertHeadline.textContent = alert.headline;
@@ -78,9 +82,9 @@ function renderSecondaryInfo(weatherData, unit) {
   secondaryInfo.className = "secondary-info";
   secondaryInfo.innerHTML = `
     <ul class="info-list translucent">
-        <li><span class="info-data">Rain: ${weatherData.precipProb}%</span></li>
-        <li><span class="info-data">Humidity: ${weatherData.humidity}%</span></li>
-        <li><span class="info-data">Wind: ${weatherData.windSpeed}${getUnit(unit, true)}</span></li>
+        <li class="info-list-item"><span class="info-data">Rain: ${weatherData.precipProb}%</span></li>
+        <li class="info-list-item"><span class="info-data">Humidity: ${weatherData.humidity}%</span></li>
+        <li class="info-list-item"><span class="info-data">Wind: ${weatherData.windSpeed}${getUnit(unit, true)}</span></li>
     </ul>
   `;
 
@@ -92,7 +96,7 @@ function renderComplementaryInfo(weatherData) {
   complementaryInfo.className = "complementary-info";
   complementaryInfo.innerHTML = `
     <ul class="info-list translucent">
-      <li><span class="info-data">${weatherData.conditions}</span></li>
+      <li class="info-list-item"><span class="info-data">${weatherData.conditions}</span></li>
     </ul>
   `;
 
