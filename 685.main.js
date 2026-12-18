@@ -1,1 +1,1 @@
-"use strict";(Array.isArray(self.webpackChunkbasictemplate)?self.webpackChunkbasictemplate:self.webpackChunkbasictemplate=[]).push([[685],{66(e,a,s){e.exports=s.p+"401e459b8ec6984de172.jpg"}}]);
+"use strict";(Array.isArray(self.webpackChunkbasictemplate)?self.webpackChunkbasictemplate:self.webpackChunkbasictemplate=[]).push([[685],{685(e,a,s){e.exports=s.p+"401e459b8ec6984de172.jpg"}}]);
